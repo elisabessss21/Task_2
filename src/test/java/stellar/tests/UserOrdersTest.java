@@ -1,5 +1,6 @@
 package stellar.tests;
 
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import stellar.api.OrderClient;
@@ -10,6 +11,7 @@ class UserOrdersTest extends BaseApiTest {
     private final OrderClient orders = new OrderClient();
 
     @Test
+    @Description("Проверка получения списка собственных заказов авторизованным пользователем и наличия в списке ранее созданного заказа.")
     void authorizedUserReceivesOwnOrders() {
         createUser();
         Response created = orders.create(token, orders.ingredients());
@@ -22,6 +24,7 @@ class UserOrdersTest extends BaseApiTest {
     }
 
     @Test
+    @Description("Проверка невозможности получения списка заказов без токена авторизации. Ожидается HTTP 401 и сообщение о необходимости авторизации.")
     void unauthorizedUserCannotReceiveOrders() {
         assertError(orders.orders(null), 401, "You should be authorised");
     }

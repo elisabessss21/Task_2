@@ -1,5 +1,6 @@
 package stellar.tests;
 
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -12,6 +13,7 @@ import static org.hamcrest.Matchers.*;
 
 class UserRegistrationTest extends BaseApiTest {
     @Test
+    @Description("Проверка успешной регистрации пользователя с уникальными данными, получения токенов и соответствия возвращаемых данных переданным.")
     void registerUniqueUser() {
         Response response = users.register(user.registration());
         saveToken(response);
@@ -23,6 +25,7 @@ class UserRegistrationTest extends BaseApiTest {
     }
 
     @Test
+    @Description("Проверка невозможности повторной регистрации пользователя с уже существующими данными. Ожидается HTTP 403 и сообщение об ошибке.")
     void cannotRegisterExistingUser() {
         createUser();
         assertError(users.register(user.registration()), 403, "User already exists");
@@ -30,6 +33,7 @@ class UserRegistrationTest extends BaseApiTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"email", "password", "name"})
+    @Description("Проверка невозможности регистрации при отсутствии одного из обязательных полей: email, password или name. Ожидается HTTP 403.")
     void cannotRegisterWithoutRequiredField(String field) {
         Map<String, String> data = new HashMap<>(user.registration());
         data.remove(field);

@@ -1,5 +1,6 @@
 package stellar.tests;
 
+import io.qameta.allure.Description;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
@@ -17,6 +18,7 @@ class UserLoginTest extends BaseApiTest {
     }
 
     @Test
+    @Description("Проверка успешной авторизации с корректными учётными данными, получения токенов и данных пользователя.")
     void loginExistingUser() {
         checkResponse(users.login(user.credentials()), 200, body -> body.body("success", is(true))
                 .body("accessToken", not(isEmptyOrNullString()))
@@ -27,6 +29,7 @@ class UserLoginTest extends BaseApiTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"email", "password", "both"})
+    @Description("Проверка невозможности авторизации с неверным email, паролем или обоими полями. Ожидается HTTP 401 и сообщение об ошибке.")
     void cannotLoginWithIncorrectCredentials(String field) {
         UserData other = UserData.random();
         String email = field.equals("password") ? user.email : other.email;

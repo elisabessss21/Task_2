@@ -1,5 +1,6 @@
 package stellar.tests;
 
+import io.qameta.allure.Description;
 import io.restassured.response.Response;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
@@ -17,6 +18,7 @@ class UserUpdateTest extends BaseApiTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"email", "name", "password"})
+    @Description("Проверка изменения email, имени или пароля авторизованного пользователя и возможности последующего входа с актуальными данными.")
     void authorizedUserCanUpdateField(String field) {
         createUser();
         String value = newValue(field);
@@ -39,6 +41,7 @@ class UserUpdateTest extends BaseApiTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"email", "name", "password"})
+    @Description("Проверка невозможности изменения email, имени или пароля без токена авторизации. Ожидается HTTP 401.")
     void unauthorizedUserCannotUpdateField(String field) {
         assertError(users.update(null, Map.of(field, newValue(field))), 401, "You should be authorised");
     }
